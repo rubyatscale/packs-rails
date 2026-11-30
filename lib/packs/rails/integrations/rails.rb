@@ -1,7 +1,7 @@
-# frozen_string_literal: true
 # typed: true
+# frozen_string_literal: true
 
-require 'active_support/inflections'
+require "active_support/inflections"
 
 module Packs
   module Rails

@@ -1,46 +1,47 @@
+# typed: false
 # frozen_string_literal: true
 
-require 'pathname'
+require "pathname"
 
 rails_dir = require_test_rails_application
 
 RSpec.describe Packs::Rails do
-  it 'autoloads classes in autoload paths' do
-    expect(defined?(Shirts::ShortSleeve)).to eq('constant')
+  it "autoloads classes in autoload paths" do
+    expect(defined?(Shirts::ShortSleeve)).to eq("constant")
   end
 
-  it 'adds pack paths to the application' do
+  it "adds pack paths to the application" do
     Packs::Rails.config.paths.each do |path|
-      expect(Rails.application.paths[path].paths).to include(rails_dir.join('packs', 'shirts', path))
+      expect(Rails.application.paths[path].paths).to include(rails_dir.join("packs", "shirts", path))
     end
   end
 
-  it 'does not add gem paths to the application' do
+  it "does not add gem paths to the application" do
     Packs::Rails.config.paths.each do |path|
-      expect(Rails.application.paths[path].paths).to_not include(rails_dir.join('components', 'jackets', path))
+      expect(Rails.application.paths[path].paths).not_to include(rails_dir.join("components", "jackets", path))
     end
   end
 
-  context 'nested packs' do
-    it 'autoloads classes in autoload paths' do
-      expect(defined?(Shorts::Linen)).to eq('constant')
+  context "nested packs" do
+    it "autoloads classes in autoload paths" do
+      expect(defined?(Shorts::Linen)).to eq("constant")
     end
 
-    it 'adds pack paths to the application' do
+    it "adds pack paths to the application" do
       Packs::Rails.config.paths.each do |path|
-        expect(Rails.application.paths[path].paths).to include(rails_dir.join('packs', 'pants', 'shorts', path))
+        expect(Rails.application.paths[path].paths).to include(rails_dir.join("packs", "pants", "shorts", path))
       end
     end
   end
 
-  context 'alternate roots' do
-    it 'autoloads classes in autoload paths' do
-      expect(defined?(Belts::Brown)).to eq('constant')
+  context "alternate roots" do
+    it "autoloads classes in autoload paths" do
+      expect(defined?(Belts::Brown)).to eq("constant")
     end
 
-    it 'adds pack paths to the application' do
+    it "adds pack paths to the application" do
       Packs::Rails.config.paths.each do |path|
-        expect(Rails.application.paths[path].paths).to include(rails_dir.join('utilities', 'belts', path))
+        expect(Rails.application.paths[path].paths).to include(rails_dir.join("utilities", "belts", path))
       end
     end
   end

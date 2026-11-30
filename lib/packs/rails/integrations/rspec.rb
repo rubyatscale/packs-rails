@@ -1,5 +1,5 @@
-# frozen_string_literal: true
 # typed: true
+# frozen_string_literal: true
 
 module Packs
   module Rails
@@ -37,7 +37,7 @@ module Packs
               if (pack = Packs.find(path))
                 [
                   pack,
-                  *nested_packs_for(pack)
+                  *nested_packs_for(pack),
                 ].map do |pack|
                   spec_path = pack.relative_path.join(default_path)
                   spec_path.to_s if spec_path.exist?
