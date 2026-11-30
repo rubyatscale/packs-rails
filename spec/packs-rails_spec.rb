@@ -18,7 +18,7 @@ RSpec.describe Packs::Rails do
 
   it "does not add gem paths to the application" do
     Packs::Rails.config.paths.each do |path|
-      expect(Rails.application.paths[path].paths).to_not include(rails_dir.join("components", "jackets", path))
+      expect(Rails.application.paths[path].paths).not_to include(rails_dir.join("components", "jackets", path))
     end
   end
 
